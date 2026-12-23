@@ -120,6 +120,7 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .big{display:grid;place-items:center;width:100%;min-height:58px;border:0;font-size:24px;font-weight:700;line-height:1}
 .add{position:absolute;right:3px;bottom:1px;height:17px;min-height:0;width:22px;padding:0;border:0;border-radius:6px;line-height:1;color:var(--soft)}.add::after{content:'';position:absolute;inset:-2px 0 0 -12px}.grid td>.add{font-size:17px}.grid td:has(>.add){padding-bottom:18px}.grid td:has(>.big:first-child):not([data-day]){padding-bottom:0}
 @media(hover:none){.ln button{min-height:36px}}
+@media(hover:hover){.grid td:not(:hover)>.add:not(:focus-visible){opacity:0}}
 .cls{display:grid;align-content:center;text-align:left;padding:4px;min-height:58px}
 .cls.one{min-height:34px;border-radius:6px}.cls .crs{line-height:1.3}
 .cls span.l{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;padding:2px 0}
