@@ -108,11 +108,11 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .ln+.ln,.memo+.ln{margin-top:2px}
 .memo{color:var(--soft);padding:0 3px 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bd{display:inline-block;font-size:13px;font-weight:700;line-height:1;padding:6px 7px;border-radius:6px;border:1px solid var(--line);background:var(--pop);color:var(--ink);white-space:nowrap}
-.bd.sci{background:#f0d998;border-color:#f0d998;color:#2d1f1c}
+.bd.sci{background:#94cfc0;border-color:#94cfc0;color:#2d1f1c}
 .bd.kor{background:#efb07a;border-color:#efb07a;color:#2d1f1c}
 .bd.soc{background:#c9a594;border-color:#c9a594;color:#2d1f1c}
 .bd.math{background:#aec5dc;border-color:#aec5dc;color:#2d1f1c}
-.bd.eng{background:#d190b5;border-color:#d190b5;color:#2d1f1c}
+.bd.eng{background:#bdabdb;border-color:#bdabdb;color:#2d1f1c}
 .bd.his{background:#bfcd8b;border-color:#bfcd8b;color:#2d1f1c}
 .big{display:grid;place-items:center;width:100%;min-height:58px;border:0;font-size:24px;font-weight:700;line-height:1}
 .add{position:absolute;right:2px;bottom:2px;min-height:26px;width:26px;padding:0;border:0;border-radius:6px;opacity:0;color:var(--soft);background:var(--bg)}
@@ -257,7 +257,7 @@ dialog .ts[aria-invalid=true]{border:2px solid var(--orange)}
 <div id="toast" role="status" hidden><span id="toast-m"></span><button id="toast-u" hidden>되돌리기</button></div>
 
 <script>
-const BC={kor:'#efb07a',eng:'#d190b5',math:'#aec5dc',soc:'#c9a594',his:'#bfcd8b',sci:'#f0d998'};
+const BC={kor:'#efb07a',eng:'#bdabdb',math:'#aec5dc',soc:'#c9a594',his:'#bfcd8b',sci:'#94cfc0'};
 // 학생 한 명의 기록을 A4 PDF로 만든다. 한글 글꼴을 그대로 쓰려고 쪽마다 캔버스에 그려 넣는다.
 async function makePdf(s,R,sub,{ABS,MK,lecOf,memoOf,gk,gn,full,info=u=>u.course||'',mn=(u,f)=>f==='mem'?'암기':'문제',hd={mem:'암기',prob:'문제'}}){
   const F=(z,w=400)=>`${w} ${z}px "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif`,rows=R.map(([d,i,r])=>{const u=(s.subs||[]).find(x=>x.id===i);return i===ABS?{d,ab:1}:{d,u,lec:lecOf(r),mem:MK[r.mem]||'',prob:MK[r.prob]||'',nm:r.mem&&mn(u,'mem')!==hd.mem?mn(u,'mem'):'',np:r.prob&&mn(u,'prob')!==hd.prob?mn(u,'prob'):'',memo:memoOf(r)}});
