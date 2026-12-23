@@ -108,7 +108,8 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .ln+.ln,.memo+.ln{margin-top:2px}
 .memo{color:var(--soft);padding:0 3px 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bd{display:inline-block;font-size:13px;font-weight:700;line-height:1;padding:6px 7px;border-radius:6px;border:1px solid var(--line);background:var(--pop);color:var(--ink);white-space:nowrap}
-.grid .cls .bd{font-size:12px;padding:4px 5px;border-radius:5px}
+.grid .cls .bd{font-size:12px;font-weight:400;padding:4px 5px;border-radius:5px}
+.sn{position:relative;border:0;border-radius:4px;padding:0;min-height:0;font-weight:700;line-height:inherit;text-underline-offset:4px}.sn::after{content:'';position:absolute;inset:-7px -5px}.sn:hover{background:none;text-decoration:underline}
 .bd.sci{background:#b4b872;border-color:#b4b872;color:#2d1f1c}
 .bd.kor{background:#efb07a;border-color:#efb07a;color:#2d1f1c}
 .bd.soc{background:#c9a594;border-color:#c9a594;color:#2d1f1c}
@@ -372,12 +373,13 @@ function stuView(){
   (live().length?gbar('gs')+(L.length?`<ul class="duo">${L.map(row).join('')}</ul>`:'<p class="mut">찾는 학생이 없습니다.</p>'):none)+
   (hid.length?`<p style="margin-top:20px"><button id="b-hid" data-act="hid" aria-expanded="${showHid}">숨긴 학생 ${hid.length}명 ${showHid?'접기':'보기'}</button></p>${showHid?`<ul class="duo" style="margin-top:12px">${hid.map(row).join('')}</ul>`:''}`:'');
 }
+const sn=s=>canWrite?`<button class="sn" data-act="editStu" data-id="${E(s.id)}" title="학생 정보 수정">${E(s.name)}</button>`:`<b>${E(s.name)}</b>`;
 const cbar=()=>`<div class="bar"><h2>수업</h2><div class="chips" role="group" aria-label="보기 방식">${[['time','시간별'],['','학생별']].map(([v,n])=>`<button data-act="cv" data-v="${v}" id="cv-${v}" aria-pressed="${S.cv===v}">${n}</button>`).join('')}</div><span class="push"></span>${srch()}</div>`;
 function timeView(){
   const T={},L=live().filter(hit);
   for(const s of L)for(const u of s.subs||[])if(!u.off)for(const d in u.slots||{}){const a=u.slots[d].a||'';((T[a]||={})[d]||=new Map);const m=T[a][d];m.set(s,[...(m.get(s)||[]),u])}
   const H=Object.keys(T).sort((a,b)=>!a-!b||(a<b?-1:1)),D=DO.filter(d=>d%6||H.some(a=>T[a][d]));
-  return cbar()+(!live().length?none:!H.length?'<div class="empty"><h2>정해진 수업이 없습니다</h2><p class="mut">학생 메뉴에서 과목과 시간을 정해 주세요.</p></div>':`<div class="scroll"><table class="grid ${D.length>5?'w':''}"><thead><tr><th scope="col"><span hidden>시간</span></th>${D.map(d=>`<th scope="col"><i>${WD[d]}요일</i></th>`).join('')}</tr></thead><tbody>${H.map(a=>`<tr><th scope="row">${a?E(span({a})):'시간 미정'}</th>${D.map(d=>`<td>${[...(T[a][d]||[])].map(([s,us])=>`<div class="cls one"><span class="l"><b>${E(s.name)}</b>${us.map(u=>bd(u)+(u.kind==='t'?'<span class="crs">수업</span>':'')).join('')}</span></div>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+  return cbar()+(!live().length?none:!H.length?'<div class="empty"><h2>정해진 수업이 없습니다</h2><p class="mut">학생 메뉴에서 과목과 시간을 정해 주세요.</p></div>':`<div class="scroll"><table class="grid ${D.length>5?'w':''}"><thead><tr><th scope="col"><span hidden>시간</span></th>${D.map(d=>`<th scope="col"><i>${WD[d]}요일</i></th>`).join('')}</tr></thead><tbody>${H.map(a=>`<tr><th scope="row">${a?E(span({a})):'시간 미정'}</th>${D.map(d=>`<td>${[...(T[a][d]||[])].map(([s,us])=>`<div class="cls one"><span class="l">${sn(s)}${us.map(u=>bd(u)+(u.kind==='t'?'<span class="crs">수업</span>':'')).join('')}</span></div>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
 }
 function clsView(){
   if(S.cv==='time')return timeView();
@@ -385,7 +387,7 @@ function clsView(){
   const td=(s,d)=>{const us=(s.subs||[]).filter(u=>!u.off&&u.slots?.[d]).sort((a,b)=>(a.slots[d].a||'99').localeCompare(b.slots[d].a||'99'));
     return`<td><div class="cls">${us.map(u=>`<span class="l n">${bd(u)}${u.course||u.kind==='t'?`<span class="crs fit" title="${E(u.course||kn(u))}">${E(u.kind==='t'?info(u):u.course)}</span>`:''}</span>`).join('')}</div></td>`};
   return cbar()+
-  (!live().length?none:`<div class="scroll"><table class="grid ${D.length>5?'w':''}"><thead><tr><th scope="col"><i>이름</i></th>${D.map(d=>`<th scope="col"><i>${WD[d]}요일</i></th>`).join('')}</tr></thead><tbody>${L.map(s=>`<tr><th scope="row">${E(s.name)}<small>${E(s.grade)}</small></th>${D.map(d=>td(s,d)).join('')}</tr>`).join('')}</tbody></table></div>`);
+  (!live().length?none:`<div class="scroll"><table class="grid ${D.length>5?'w':''}"><thead><tr><th scope="col"><i>이름</i></th>${D.map(d=>`<th scope="col"><i>${WD[d]}요일</i></th>`).join('')}</tr></thead><tbody>${L.map(s=>`<tr><th scope="row">${sn(s)}<small>${E(s.grade)}</small></th>${D.map(d=>td(s,d)).join('')}</tr>`).join('')}</tbody></table></div>`);
 }
 const gk=s=>(s.grade||'').trim()||'-',gv=g=>g==='-'?999:/^예비/.test(g)?gv(g.replace(/^예비\s*/,'')||'?')-.5:({초:0,중:10,고:20}[g[0]]??(/^\d/.test(g)?10:50))+ +(g.match(/\d+/)||[0])[0],gc=(a,b)=>gv(a)-gv(b)||a.localeCompare(b,'ko'),gn=g=>g==='-'?'학년 없음':/^\d+$/.test(g)?g+'학년':g,grs=()=>[...new Set(live().map(gk))].sort(gc),inG=s=>!S.gr||gk(s)===S.gr;
 const gbar=(k='gr')=>`<div class="chips gr" role="group" aria-label="학년 고르기">${['',...grs()].map(g=>`<button data-act="grade" data-s="${k}" data-g="${E(g)}" id="${k}-${E(g)}" aria-pressed="${g===S[k]}">${g?E(gn(g)):'전체'}</button>`).join('')}</div>`;
