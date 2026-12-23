@@ -83,7 +83,7 @@ nav [aria-current=page]{color:var(--yellow)}
 .arrow{position:relative;width:34px;min-height:34px;padding:0;border:2px solid var(--soft);border-radius:9px;font-size:17px;font-weight:700;line-height:1}
 .arrow::after{content:"";position:absolute;inset:-7px -4px}
 .bar:has(>.arrow){column-gap:4px}
-.wkt{border:0;font-weight:700;padding:8px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}.wkt::after{content:"0000년 00월 0주차";display:block;height:0;overflow:hidden;visibility:hidden}
+.bar:has(>.arrow)>h2{display:flex;align-items:center;height:34px;margin:0}.arrow,.wkt{margin:0;height:34px;min-height:34px}.wkt{border:0;font-weight:700;padding:0 8px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:34px}.wkn{display:grid}.wkn>span,.wkn::after{grid-area:1/1}.wkn::after{content:"0000년 00월 0주차";visibility:hidden}
 .scroll{overflow-x:auto;container-type:inline-size}
 table{border-collapse:separate;border-spacing:0;width:100%}
 .grid{table-layout:fixed}.grid.w{min-width:900px}
@@ -360,7 +360,7 @@ function recView(){
   const td=(s,d)=>{const key=E(s.id+'|'+d),away=entry(logs,s.id,d,ABS),us=(s.subs||[]).filter(u=>!u.done).map(u=>[u,entry(logs,s.id,d,u.id)]).filter(([u,r])=>r||(!away&&!u.off&&due(s,u,d)&&!skips(s.id,d).includes(u.id))),lab=E(`${s.name} ${kd(d)} ${wd(d)}요일 `);
     if(!us.length)return`<td><button class="big ${away?'abs':''}" data-act="day" data-k="${key}" aria-label="${lab}${away?'결석':'기록하기'}">${away?'X':''}</button>${hol(d)?`<div class="gh" aria-hidden="true">${(s.subs||[]).filter(u=>!u.done&&!u.off&&pln(s,u,d)).map(u=>line(s,u,d,null)).join('')}<span class="add"></span></div>`:''}</td>`;
     return`<td data-day="${key}">${away?`<button class="big abs" data-act="day" data-k="${key}" aria-label="${lab}결석" style="min-height:34px">X</button>`:''}${us.map(([u,r])=>line(s,u,d,r)).join('')}<button class="add" data-act="day" data-k="${key}" aria-label="${lab}다른 과목 또는 결석 기록">+</button></td>`};
-  return`<div class="bar"><button class="arrow" data-act="move" data-n="-7" id="n-prev" aria-label="이전 주">&lt;</button><h2><button class="wkt" data-act="now" id="n-now" title="이번 주로 이동">${wkName(S.date)}</button></h2><button class="arrow" data-act="move" data-n="7" id="n-next" aria-label="다음 주">&gt;</button><span class="push"></span>${srch()}</div>`+
+  return`<div class="bar"><button class="arrow" data-act="move" data-n="-7" id="n-prev" aria-label="이전 주">&lt;</button><h2><button class="wkt" data-act="now" id="n-now" title="이번 주로 이동"><span class="wkn"><span>${wkName(S.date)}</span></span></button></h2><button class="arrow" data-act="move" data-n="7" id="n-next" aria-label="다음 주">&gt;</button><span class="push"></span>${srch()}</div>`+
   (!live().length?none:`<div class="scroll"><table class="grid ${W.length>5?'w':''}"><thead><tr><th scope="col"><i>이름</i></th>${W.map(d=>`<th scope="col" class="${d===T?'now':''}${hol(d)?' hol':''}">${hol(d)?`<small>${E(hol(d))}</small>`:''}<button class="dh" data-act="off" data-d="${d}" id="dh-${d}" aria-label="${E(`${full(d)} ${hol(d)} 방학 설정`)}"><i>${kd(d)}</i> <i>(${wd(d)})</i></button></th>`).join('')}</tr></thead><tbody>${L.map(s=>`<tr><th scope="row">${E(s.name)}<small>${E(up(s.g0,sy(pd(W[W.length-1]))-s.gy))}</small></th>${W.map(d=>td(s,d)).join('')}</tr>`).join('')}</tbody></table></div>`);
 }
 function stuView(){
