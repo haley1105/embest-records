@@ -676,7 +676,7 @@ try{
   const clean=o=>JSON.parse(JSON.stringify(o)),plain=v=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length>0;
   const flat=(o,p=[])=>Object.entries(o).flatMap(([k,v])=>plain(v)?flat(v,[...p,k]):[new F.FieldPath(...p,k),v]);
   const err=e=>{throw Object.assign(new Error(e.message),{code:{'permission-denied':'invalid_argument','resource-exhausted':'quota_exceeded'}[e.code]||e.code})};
-  const watch=(q,next,bad)=>F.onSnapshot(q,next,e=>{console.error(e);bad?.(e);if(e.code==='permission-denied'){$('note').hidden=false;$('note').textContent=`${auth.currentUser?.email||'이 계정'}에는 권한이 없습니다. Firestore 규칙에 이 이메일이 들어 있는지 확인해 주세요.`}});
+  const watch=(q,next,bad)=>{let was;return F.onSnapshot(q,{includeMetadataChanges:true},s=>{const c=s.metadata.fromCache;if(c===was&&!s.docChanges().length)return;was=c;next(s)},e=>{console.error(e);bad?.(e);if(e.code==='permission-denied'){$('note').hidden=false;$('note').textContent=`${auth.currentUser?.email||'이 계정'}에는 권한이 없습니다. Firestore 규칙에 이 이메일이 들어 있는지 확인해 주세요.`}});};
   const db={
     doc:p=>{const d=F.doc(fs,ROOT+p);return{
       get:()=>F.getDoc(d).then(s=>({id:s.id,exists:s.exists(),data:()=>s.data()}),err),
