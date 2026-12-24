@@ -95,12 +95,14 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .grid tbody th{font-weight:700}.grid tbody th small{display:block;font-weight:400;color:var(--soft)}
 .grid td{position:relative;height:var(--rh,64px)}.grid td[data-day]{vertical-align:top}
 .grid{--fs:14px;--lw:clamp(56px,calc(20cqw - 192px),100px)}.grid.w{--fs:13px;--lw:48px;min-width:1360px}.grid :is(th,td,button,small,.bd,.memo,.crs,.mk b){font-size:var(--fs)}
-.ln{display:grid;grid-template-columns:minmax(40px,max-content) var(--lw) 1fr 1fr;align-items:center;gap:0 6px}
+.ln{display:grid;grid-template-columns:minmax(33px,max-content) var(--lw) 1fr 1fr;align-items:center;gap:0 6px}
 .ln .bd{text-align:center;padding-inline:0}
 .ln button{border:0;border-radius:6px;min-height:30px;padding:2px;color:var(--soft);line-height:1.25;white-space:nowrap}
 .ln .lec{text-align:center;overflow:hidden;text-overflow:ellipsis;background:light-dark(#fafaf9,#221e1c);box-shadow:inset 0 0 0 1px light-dark(#dbd9d6,#302a28)}.ln .lec:not(.ph,:hover){background:var(--bg)}.ln .lec:hover{background:light-dark(#ffffff,#2b2624)}.ln .ph{color:light-dark(#77716d,#9a918c)}
 .ln .tt{grid-column:3/-1;justify-self:start;max-width:100%;padding-right:0;text-align:left;overflow:hidden;text-overflow:ellipsis}
 .ln .fit{display:block;overflow:hidden;text-overflow:ellipsis}.fit.two{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2!important;text-wrap:balance}
+.grid .ln .tt{font-size:12px}.grid .ln .bd{font-size:12px;padding-block:4px;border-radius:5px}
+.ln .no{text-align:center;font-weight:700;line-height:30px;white-space:nowrap}.ln .no+.tt{padding:2px;color:var(--soft);white-space:nowrap}#pick-b .out{border-style:dashed;color:var(--soft)}
 .ln .mks{display:contents}
 .ln .mk{display:flex;align-items:center;justify-content:center;gap:2px}
 .mk b{width:14px;line-height:1;text-align:center;color:var(--ink)}
@@ -116,7 +118,7 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .bd.math{background:#aec5dc;border-color:#aec5dc;color:#2d1f1c}
 .bd.eng{background:#bdabdb;border-color:#bdabdb;color:#2d1f1c}
 .bd.his{background:#e8daa2;border-color:#e8daa2;color:#2d1f1c}
-.big{display:grid;place-items:center;width:100%;min-height:58px;border:0;font-size:24px;font-weight:700;line-height:1}
+.xi{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.big{display:grid;place-items:center;width:100%;min-height:58px;border:0;font-size:24px;font-weight:700;line-height:1}
 .add{position:absolute;right:3px;bottom:1px;height:17px;min-height:0;width:22px;padding:0;border:0;border-radius:6px;line-height:1;color:var(--soft)}.add::after{content:'';position:absolute;inset:-2px 0 0 -12px}.grid td>.add{font-size:17px}.grid td:has(>.add){padding-bottom:18px}.grid td:has(>.big:first-child):not([data-day]){padding-bottom:0}
 @media(hover:none){.ln button{min-height:36px}}
 @media(hover:hover){.grid td:not(:hover)>.add:not(:focus-visible){opacity:0}}
@@ -124,9 +126,9 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .cls.one{min-height:34px;border-radius:6px}.cls .crs{line-height:1.3}
 .cls span.l{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;padding:2px 0}
 @media(max-width:900px){#side{padding:18px 12px 24px}.bar{margin-bottom:12px}}
-@container(max-width:1179px){.grid{--fs:13px;--lw:clamp(48px,calc(20cqw - 162px),90px)}.grid tr>:first-child{width:76px}.grid th,.grid td{padding:5px 4px}.ln{grid-template-columns:minmax(36px,max-content) var(--lw) 1fr 1fr;gap:0 3px}.ln .mk{padding:0;gap:1px}}
+@container(max-width:1179px){.grid{--fs:13px;--lw:clamp(48px,calc(20cqw - 162px),90px)}.grid tr>:first-child{width:76px}.grid th,.grid td{padding:5px 4px}.ln{grid-template-columns:minmax(32px,max-content) var(--lw) 1fr 1fr;gap:0 3px}.ln .mk{padding:0;gap:1px}}
 @container(max-width:999px){.grid.w{min-width:900px}.grid tr>:first-child{width:60px}.grid thead th{line-height:1.25}.grid thead i{display:block}
- .ln{grid-template-columns:minmax(36px,max-content) 1fr;gap:2px 5px}.ln .mks{display:flex;grid-column:1/-1;justify-content:flex-end;gap:10px}.ln .tt{grid-column:1/-1;min-height:26px}
+ .ln{grid-template-columns:minmax(32px,max-content) 1fr;gap:2px 5px}.ln .mks{display:flex;grid-column:1/-1;justify-content:flex-end;gap:10px}.ln .tt{grid-column:1/-1;min-height:26px}
  .ln+.ln,.memo+.ln{border-top:1px dashed var(--line);padding-top:4px;margin-top:4px}.cls{padding:4px 0}}
 @container(max-width:560px){.grid tr>:first-child{width:44px}.grid th,.grid td{padding:4px 2px}
  .ln{grid-template-columns:minmax(0,1fr)}.ln .bd{justify-self:start;padding-inline:5px}.ln .mks{flex-direction:column;align-items:flex-start;gap:0}.ln .tt{white-space:normal}.bd{padding:5px}.cls{padding:2px 0}.cls span.l{line-height:1.3}}
@@ -183,6 +185,7 @@ dialog input:not([type=radio]),textarea{width:100%;min-height:44px;font-size:16p
 #stu{scroll-padding-bottom:96px}
 #stu .acts{position:sticky;bottom:-22px;background:var(--pop);margin:0 -22px -22px;padding:12px 22px;border-top:1px solid var(--line)}
 .acts .left{margin-right:auto}
+.lr{display:flex;gap:8px;align-items:flex-end}.lr label{flex:0 1 170px}#rec .lr #r-lec{width:100%}#rec-miss{border-color:var(--orange)}@media(max-width:560px){.lr button{padding-inline:10px}}.lr button{flex:none;white-space:nowrap;border-radius:8px}#toast-u{flex:none}
 .pr{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pr button{white-space:nowrap}#pick-b{flex:1 0 auto;max-width:100%}@media(max-width:560px){#pick{padding:18px 14px}.pr,#pick-b{gap:6px}.pr button{padding-inline:10px}}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips [aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#2d1f1c;font-weight:700}
@@ -218,7 +221,7 @@ dialog .ts[aria-invalid=true]{border:2px solid var(--orange)}
 
 <dialog id="rec" aria-labelledby="rec-t"><form id="rec-f" autocomplete="off">
   <div><h2 id="rec-t"></h2><p class="hint" id="rec-h"></p></div>
-  <label>진도<input id="r-lec" maxlength="60" placeholder="예: 3, 5, 8~10"></label>
+  <div class="lr"><label>진도<input id="r-lec" maxlength="60" placeholder="예: 3, 5, 8~10"></label><button type="button" id="rec-out">하루만 빼기</button><button type="button" id="rec-miss">결석</button></div>
   <div class="marks">
     <fieldset><legend>암기</legend><div class="seg">
       <label><input type="radio" name="mem" id="mem-o" value="o"><span>O</span></label>
@@ -236,7 +239,7 @@ dialog .ts[aria-invalid=true]{border:2px solid var(--orange)}
   <div class="acts"><button type="button" class="left" id="rec-del">기록 삭제</button><button type="button" data-close>취소</button><button class="main" id="rec-ok">저장</button></div>
 </form></dialog>
 
-<dialog id="pick" aria-labelledby="pick-t"><h2 id="pick-t"></h2><p class="hint" id="pick-h"></p><div class="pr"><div class="chips" id="pick-b"></div><button type="button" class="danger" id="pick-abs" data-act="abs"></button><button type="button" data-close>닫기</button></div><div id="pick-o" class="sl" style="margin-top:18px"><b>이날 듣는 과목</b><p class="hint">안 듣는 과목을 누르면 이날만 빠집니다. 다시 누르면 돌아옵니다.</p><div class="chips" id="pick-s" style="margin-top:10px"></div></div></dialog>
+<dialog id="pick" aria-labelledby="pick-t"><h2 id="pick-t"></h2><p class="hint" id="pick-h"></p><div class="pr"><div class="chips" id="pick-b"></div><button type="button" class="danger" id="pick-abs" data-act="abs"></button><button type="button" data-close>닫기</button></div></dialog>
 
 <dialog id="cls" aria-labelledby="cls-t"><form id="cls-f" autocomplete="off"><div><h2 id="cls-t"></h2><p class="hint">이 요일에 듣는 과목을 고르고 오는 시간을 적어 주세요. 매주 반복됩니다. 암기와 문제는 켠 과목만 진도에 나오고, 그 과목의 모든 요일에 적용됩니다.</p></div><div id="cls-b" style="display:grid;gap:12px"></div><p class="err" id="cls-e" role="alert" hidden></p><div class="acts"><button type="button" data-close>취소</button><button class="main" id="cls-ok">저장</button></div></form></dialog>
 
@@ -268,7 +271,7 @@ dialog .ts[aria-invalid=true]{border:2px solid var(--orange)}
 const BC={kor:'#efb07a',eng:'#bdabdb',math:'#aec5dc',soc:'#c9a594',his:'#e8daa2',sci:'#b4b872'};
 // 학생 한 명의 기록을 A4 PDF로 만든다. 한글 글꼴을 그대로 쓰려고 쪽마다 캔버스에 그려 넣는다.
 async function makePdf(s,R,sub,{ABS,MK,lecOf,memoOf,gk,gn,full,info=u=>u.course||'',mn=(u,f)=>f==='mem'?'암기':'문제',hd={mem:'암기',prob:'문제'}}){
-  const F=(z,w=400)=>`${w} ${z}px "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif`,rows=R.map(([d,i,r])=>{const u=(s.subs||[]).find(x=>x.id===i);return i===ABS?{d,ab:1}:{d,u,lec:lecOf(r),mem:MK[r.mem]||'',prob:MK[r.prob]||'',nm:r.mem&&mn(u,'mem')!==hd.mem?mn(u,'mem'):'',np:r.prob&&mn(u,'prob')!==hd.prob?mn(u,'prob'):'',memo:memoOf(r)}});
+  const F=(z,w=400)=>`${w} ${z}px "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif`,rows=R.map(([d,i,r])=>{const u=(s.subs||[]).find(x=>x.id===i);return i===ABS?{d,ab:1}:{d,u,lec:lecOf(r),no:r.st==='abs',mem:MK[r.mem]||'',prob:MK[r.prob]||'',nm:r.mem&&mn(u,'mem')!==hd.mem?mn(u,'mem'):'',np:r.prob&&mn(u,'prob')!==hd.prob?mn(u,'prob'):'',memo:memoOf(r)}});
   const txt=JSON.stringify(rows)+s.name+s.grade+hd.mem+hd.prob+'엠베스트 진도 기록날짜과목강의암기문제메모결석년월일일부수강완료미과목쪽저장전체건/()0123456789';
   try{await Promise.race([Promise.all([400,700].map(w=>document.fonts.load(F(12,w),txt))),new Promise(r=>setTimeout(r,3000))])}catch{}
   const W=595,H=842,M=40,Z=2.5,pages=[],X=[40,150,268,362,402,442],CW=[104,112,88,34,34,113];let c,y;
@@ -288,7 +291,7 @@ async function makePdf(s,R,sub,{ABS,MK,lecOf,memoOf,gk,gn,full,info=u=>u.course|
     const b=y+18;
     if(r.ab)T('결석',X[1]+6,b,10.5,700,'#c93a08');else if(r.u){c.font=F(9.5,700);const w=c.measureText(r.u.name).width+12,col=BC[r.u.p||r.u.id]||'#55504d';c.fillStyle=col;c.beginPath();c.roundRect?c.roundRect(X[1]+6,y+7,w,15,3):c.rect(X[1]+6,y+7,w,15);c.fill();T(r.u.name,X[1]+12,y+18,9.5,700,BC[r.u.p||r.u.id]?'#2d1f1c':'#fff');if(L[1][0])L[1].forEach((t,i)=>T(t,X[1]+6,b+15*(i+1),9.5,400,'#55504d'))}
     if(!again)L[0].forEach((t,i)=>T(t,X[0]+6,b+15*i,10.5));
-    if(!r.ab){L[2].forEach((t,i)=>T(t,X[2]+6,b+15*i,10.5,500));[r.mem,r.prob].forEach((t,i)=>{const o=i?r.np:r.nm;T(t,X[3+i]+(o?6:12),b,12,700,t==='X'?'#c93a08':'#231a18');if(o)T(o,X[3+i]+17,b-1,small(o,22,8,400),400,'#55504d')});L[5].forEach((t,i)=>T(t,X[5]+6,b+15*i,10.5))}
+    if(!r.ab){L[2].forEach((t,i)=>T(t,X[2]+6,b+15*i,10.5,r.no?700:500,r.no?'#c93a08':undefined));[r.mem,r.prob].forEach((t,i)=>{const o=i?r.np:r.nm;T(t,X[3+i]+(o?6:12),b,12,700,t==='X'?'#c93a08':'#231a18');if(o)T(o,X[3+i]+17,b-1,small(o,22,8,400),400,'#55504d')});L[5].forEach((t,i)=>T(t,X[5]+6,b+15*i,10.5))}
     y+=h;if(!more){c.fillStyle='#cfcdca';c.fillRect(M,y-.5,W-2*M,.5)}
   }
   pages.forEach((v,i)=>{c=v.getContext('2d');T(`${s.name} · ${i+1} / ${pages.length}쪽`,M,H-26,9,400,'#55504d')});
@@ -324,8 +327,8 @@ const why=e=>e?.code==='quota_exceeded'?'저장 공간이 가득 찼습니다. �
 
 
 const live=()=>(students||[]).filter(s=>!s.hidden),find=i=>(students||[]).find(s=>s.id===i);
-const entry=(L,stu,date,sub)=>L?.[stu+'_'+date.slice(0,7)]?.e?.[date]?.[sub]||null,ABS='_abs',SKIP='_skip',skips=(i,d)=>entry(logs,i,d,SKIP)?.ids||[];
-const all=(L,stu)=>{const o=[];for(const k in L||{})if(L[k].s===stu)for(const d in L[k].e||{})for(const u in L[k].e[d]||{})if(L[k].e[d][u]&&u!==SKIP)o.push([d,u,L[k].e[d][u]]);return o.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)};
+const entry=(L,stu,date,sub)=>L?.[stu+'_'+date.slice(0,7)]?.e?.[date]?.[sub]||null,ABS='_abs',SKIP='_skip',ADD='_add',skips=(i,d)=>entry(logs,i,d,SKIP)?.ids||[],adds=(i,d)=>entry(logs,i,d,ADD)?.ids||[];
+const all=(L,stu)=>{const o=[];for(const k in L||{})if(L[k].s===stu)for(const d in L[k].e||{})for(const u in L[k].e[d]||{})if(L[k].e[d][u]&&u!==SKIP&&u!==ADD)o.push([d,u,L[k].e[d][u]]);return o.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)};
 const byDay=(s,A)=>{const n=x=>(s.subs||[]).findIndex(u=>u.id===x[1]);return A.sort((a,b)=>a[0]===b[0]?n(a)-n(b):a[0]<b[0]?1:-1)};
 const slot=(u,date)=>u.slots?.[pd(date).getDay()]||null,has=u=>Object.keys(u.slots||{}).length>0;
 const hn=h=>(h<12?'오전 ':'오후 ')+(h%12||12),span=t=>{const[h,m]=(t?.a||'').split(':');return h?hn(+h)+':'+m:''};
@@ -341,7 +344,7 @@ document.addEventListener('focusout',e=>{const w=e.target;if(!w.matches?.('input
 const DO=[1,2,3,4,5,6,0];
 const wk=(date,list)=>week(date).filter((d,i)=>i<5||list.some(s=>(s.subs||[]).some(u=>!u.done&&((!u.off&&slot(u,d))||entry(logs,s.id,d,u.id)))));
 const range=r=>r.lec?(r.k!=='t'&&/\d$/.test(r.lec)?r.lec+'강':r.lec):r.from?(r.to&&r.to!==r.from?`${r.from}~${r.to}강`:`${r.from}강`):'';
-const lecOf=r=>range(r)?range(r)+(r.st==='part'?' 일부':''):ST[r.st]&&r.st!=='done'?ST[r.st]:'';
+const lecOf=r=>r.st==='abs'?'결석':range(r)?range(r)+(r.st==='part'?' 일부':''):ST[r.st]&&r.st!=='done'?ST[r.st]:'';
 const memoOf=r=>[r.unit,r.memo].filter(Boolean).join(' / '),MK={o:'O',x:'X'};
 const base=u=>u.p||u.id,kn=u=>u.kind==='t'?'수업':'강의',info=u=>[u.kind==='t'&&'수업',u.course].filter(Boolean).join(' · '),kc=u=>u.course||(u.kind==='t'?'수업':''),many=(s,u)=>(s.subs||[]).filter(x=>!x.off&&base(x)===base(u)).length>1,cn=(s,u)=>many(s,u)?`${u.name} (${kc(u)||'교재'})`:u.name;
 const bd=u=>`<span class="bd ${PRE.some(p=>p[0]===base(u))?base(u):''}">${E(u.name)}</span>`;
@@ -357,20 +360,23 @@ const HC={},pub=d=>{const y=+d.slice(0,4);if(!HC[y]){const o={},L=[],T=LUN[y]?.s
       for(const k of[...new Set(L.map(x=>x[0]))].sort()){const g=by(k),w=pd(k).getDay();if(g.some(x=>x[2])&&(g.length>1||w===0||w===6&&g.some(x=>x[2]===1))){let t=k;do t=plus(t,1);while(o[t]||pd(t).getDay()%6===0);o[t]='대체공휴일'}}}
     HC[y]=o}return HC[y][d]||''};
 let vac=[];const brk=d=>vac.find(v=>v.from<=d&&d<=v.to),hol=d=>pub(d)||brk(d)?.name||'';
-const pln=(s,u,d)=>slot(u,d)||(!has(u)&&(u.mem||u.prob)&&(s.subs||[]).some(x=>!x.off&&slot(x,d))),due=(s,u,d)=>!hol(d)&&pln(s,u,d);
+const pln=(s,u,d)=>slot(u,d)||(!has(u)&&(u.mem||u.prob)&&(s.subs||[]).some(x=>!x.off&&slot(x,d))),due=(s,u,d)=>!hol(d)&&pln(s,u,d),onDay=(s,u,d)=>adds(s.id,d).includes(u.id)||(due(s,u,d)&&!skips(s.id,d).includes(u.id));
 const mn=(u,f)=>String(u?.[f+'N']||'').trim()||(f==='mem'?'암기':'문제');
 let mc;const nw=t=>{mc||=document.createElement('canvas').getContext('2d');mc.font='700 16px '+getComputedStyle(document.body).fontFamily;return Math.min(120,Math.max(64,Math.ceil(mc.measureText(t).width)+28))+'px'};
 const mkb=(u,f)=>`<button type="button" id="mk-${f}" data-mk="${f}" style="width:${nw(mn(u,f))}" aria-pressed="${!!u[f]}">${E(mn(u,f))}</button>`;
 const heads=(s,R)=>Object.fromEntries(['mem','prob'].map(f=>{const n=[...new Set(R.filter(x=>x[2][f]).map(x=>mn((s.subs||[]).find(u=>u.id===x[1]),f)))];return[f,n.length===1?n[0]:mn(null,f)]}));
 function line(s,u,d,r){
   const sm=u.mem||r?.mem,sp=u.prob||r?.prob,ti=!sm&&!sp,tt=u.course||(u.kind==='t'?'수업':''),k=s.id+'|'+u.id+'|'+d,w=`${s.name} ${kd(d)} ${u.name}`,mk=(f,n)=>`<button class="mk" data-act="mark" data-f="${f}" data-k="${E(k+'|'+f)}" aria-label="${E(`${w} ${n} ${MK[r?.[f]]||'비어 있음'}`)}"><b class="${r?.[f]==='x'?'x':''}">${MK[r?.[f]]||''}</b>${n===mn(null,f)?n:`<span class="fit" title="${E(n)}">${E(n)}</span>`}</button>`;
-  return`<div class="ln${ti?' ti':''}">${bd(u)}<button class="lec${r&&lecOf(r)?'':' ph'}" data-act="cell" data-k="${E(k)}" title="${E(r&&lecOf(r)||'')}" aria-label="${E(`${w} ${r&&lecOf(r)||'진도 적기'}`)}">${E(r&&lecOf(r)||'진도')}</button>${ti?tt?`<button class="tt" data-act="cell" data-k="${E(k)}" title="${E(tt)}" aria-label="${E(`${w} ${tt}`)}"><span class="fit">${E(tt)}</span></button>`:'':`<span class="mks">${sm?mk('mem',mn(u,'mem')):'<i></i>'}${sp?mk('prob',mn(u,'prob')):'<i></i>'}</span>`}</div>${r&&memoOf(r)?`<div class="memo">${E(memoOf(r))}</div>`:''}`;
+  const no=r?.st==='abs',me=r&&memoOf(r)?`<div class="memo">${E(memoOf(r))}</div>`:'';
+  if(no)return`<div class="ln">${bd(u)}<span class="no abs">결석</span>${ti&&tt?`<span class="tt"><span class="fit">${E(tt)}</span></span>`:''}</div>${me}`;
+  return`<div class="ln${ti?' ti':''}">${bd(u)}<button class="lec${r&&lecOf(r)?'':' ph'}" data-act="cell" data-k="${E(k)}" title="${E(r&&lecOf(r)||'')}" aria-label="${E(`${w} ${r&&lecOf(r)||'진도 적기'}`)}">${E(r&&lecOf(r)||'진도')}</button>${ti?tt?`<button class="tt" data-act="cell" data-k="${E(k)}" title="${E(tt)}" aria-label="${E(`${w} ${tt}`)}"><span class="fit">${E(tt)}</span></button>`:'':`<span class="mks">${sm?mk('mem',mn(u,'mem')):'<i></i>'}${sp?mk('prob',mn(u,'prob')):'<i></i>'}</span>`}</div>${me}`;
 }
+const XI='<svg class="xi" viewBox="0 0 20 20" role="img" aria-label="결석"><path d="M4.5 4.5L15.5 15.5M15.5 4.5L4.5 15.5"/></svg>';
 function recView(){
   const L=live().filter(hit),W=wk(S.date,L),T=today();
-  const td=(s,d)=>{const key=E(s.id+'|'+d),away=entry(logs,s.id,d,ABS),us=(s.subs||[]).filter(u=>!u.done).map(u=>[u,entry(logs,s.id,d,u.id)]).filter(([u,r])=>r||(!away&&!u.off&&due(s,u,d)&&!skips(s.id,d).includes(u.id))),lab=E(`${s.name} ${kd(d)} ${wd(d)}요일 `);
-    if(!us.length)return`<td><div class="big ${away?'abs':''}">${away?'X':''}</div><button class="add" aria-label="${lab}${away?'결석, 고치기':'기록하기'}" data-act="day" data-k="${key}">+</button>${hol(d)?`<div class="gh" aria-hidden="true">${(s.subs||[]).filter(u=>!u.done&&!u.off&&pln(s,u,d)).map(u=>line(s,u,d,null)).join('')}<span class="add"></span></div>`:''}</td>`;
-    return`<td data-day="${key}">${away?`<div class="big abs" style="min-height:34px">X</div>`:''}${us.map(([u,r])=>line(s,u,d,r)).join('')}<button class="add" data-act="day" data-k="${key}" aria-label="${lab}다른 과목 또는 결석 기록">+</button></td>`};
+  const td=(s,d)=>{const key=E(s.id+'|'+d),away=entry(logs,s.id,d,ABS),us=(s.subs||[]).filter(u=>!u.done).map(u=>[u,entry(logs,s.id,d,u.id)]).filter(([u,r])=>r||(!away&&!u.off&&onDay(s,u,d))),lab=E(`${s.name} ${kd(d)} ${wd(d)}요일 `);
+    if(!us.length)return`<td><div class="big ${away?'abs':''}">${away?XI:''}</div><button class="add" aria-label="${lab}${away?'결석, 고치기':'기록하기'}" data-act="day" data-k="${key}">+</button>${hol(d)?`<div class="gh" aria-hidden="true">${(s.subs||[]).filter(u=>!u.done&&!u.off&&pln(s,u,d)).map(u=>line(s,u,d,null)).join('')}<span class="add"></span></div>`:''}</td>`;
+    return`<td data-day="${key}">${away?`<div class="big abs" style="min-height:34px">${XI}</div>`:''}${us.map(([u,r])=>line(s,u,d,r)).join('')}<button class="add" data-act="day" data-k="${key}" aria-label="${lab}다른 과목 또는 결석 기록">+</button></td>`};
   return`<div class="bar"><button class="arrow" data-act="move" data-n="-7" id="n-prev" aria-label="이전 주">&lt;</button><h2><button class="wkt" data-act="now" id="n-now" title="이번 주로 이동"><span class="wkn"><span>${wkName(S.date)}</span></span></button></h2><button class="arrow" data-act="move" data-n="7" id="n-next" aria-label="다음 주">&gt;</button><span class="push"></span>${srch()}</div>`+
   (!live().length?none:`<div class="scroll"><table class="grid ${W.length>5?'w':''}"><thead><tr><th scope="col"><i>이름</i></th>${W.map(d=>`<th scope="col" class="${d===T?'now':''}${hol(d)?' hol':''}">${hol(d)?`<small>${E(hol(d))}</small>`:''}<button class="dh" data-act="off" data-d="${d}" id="dh-${d}" aria-label="${E(`${full(d)} ${hol(d)} 방학 설정`)}"><span class="dt"><i>${kd(d)}</i> <i>(${wd(d)})</i></span></button></th>`).join('')}</tr></thead><tbody>${L.map(s=>`<tr><th scope="row">${E(s.name)}<small>${E(up(s.g0,sy(pd(W[W.length-1]))-s.gy))}</small></th>${W.map(d=>td(s,d)).join('')}</tr>`).join('')}</tbody></table></div>`);
 }
@@ -402,8 +408,8 @@ const gk=s=>(s.grade||'').trim()||'-',gv=g=>g==='-'?999:/^예비/.test(g)?gv(g.r
 const gbar=(k='gr')=>`<div class="chips gr" role="group" aria-label="학년 고르기">${['',...grs()].map(g=>`<button data-act="grade" data-s="${k}" data-g="${E(g)}" id="${k}-${E(g)}" aria-pressed="${g===S[k]}">${g?E(gn(g)):'전체'}</button>`).join('')}</div>`;
 // 기록 표: 날짜마다 한 줄, 과목은 열. 진도 아래에 암기·문제를 적고, 칸 높이를 같게 해서 선 간격을 맞춘다
 function histTab(s,R,hd){
-  const off=R.filter(x=>x[1]===ABS).map(x=>x[0]),due=(u,d)=>!u.done&&!u.off&&pln(s,u,d),C=(s.subs||[]).filter(u=>R.some(x=>x[1]===u.id)||off.some(d=>due(u,d))),days=[...new Set(R.map(x=>x[0]))],n=1+Math.max(0,...R.map(x=>['mem','prob'].filter(f=>x[2][f]).length)),no='<b class="abs">결석</b>';
-  const cell=(r,u,ab)=>!r?ab?no:'':`${lecOf(r)?`<div>${E(lecOf(r))}</div>`:''}${['mem','prob'].map(f=>r[f]?`<div><span class="mut">${E(mn(u,f))}</span> <span class="${r[f]==='x'?'abs':''}">${MK[r[f]]||''}</span></div>`:'').join('')}`;
+  const off=R.filter(x=>x[1]===ABS).map(x=>x[0]),due=(u,d)=>!u.done&&!u.off&&(adds(s.id,d).includes(u.id)||(pln(s,u,d)&&!skips(s.id,d).includes(u.id))),C=(s.subs||[]).filter(u=>R.some(x=>x[1]===u.id)||off.some(d=>due(u,d))),days=[...new Set(R.map(x=>x[0]))],n=1+Math.max(0,...R.map(x=>['mem','prob'].filter(f=>x[2][f]).length)),no='<b class="abs">결석</b>';
+  const cell=(r,u,ab)=>!r?ab?no:'':r.st==='abs'?no:`${lecOf(r)?`<div>${E(lecOf(r))}</div>`:''}${['mem','prob'].map(f=>r[f]?`<div><span class="mut">${E(mn(u,f))}</span> <span class="${r[f]==='x'?'abs':''}">${MK[r[f]]||''}</span></div>`:'').join('')}`;
   return`<div class="scroll"><table class="ht" style="--n:${n}"><thead><tr><th>날짜</th>${C.map(u=>`<th scope="col">${bd(u)}${info(u)?`<small>${E(info(u))}</small>`:''}</th>`).join('')}</tr></thead><tbody>${days.map(d=>{
     const M=Object.fromEntries(R.filter(x=>x[0]===d).map(x=>[x[1],x[2]])),any=C.some(u=>due(u,d)),ab=C.map(u=>!!M[ABS]&&!M[u.id]&&(any?due(u,d):!u.done));
     return`<tr><th scope="row"><small>${d.slice(0,4)}년</small> ${full(d)}${M[ABS]&&!ab.some(Boolean)?' '+no:''}</th>${C.map((u,i)=>`<td>${cell(M[u.id],u,ab[i])}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`;
@@ -490,16 +496,29 @@ async function keep(stu,d,sub,rec,old){
 async function openRec(k,vals){
   const[stu,sub,date]=k.split('|'),s=find(stu),u=s?.subs.find(x=>x.id===sub);if(!u||!canWrite)return;
   const r=entry(logs,stu,date,sub);ctx={kind:'rec',k,old:r};
-  $('rec-t').textContent=`${s.name} ${u.name}`;$('rec-h').textContent=[full(date),u.course].filter(Boolean).join(' · ');$('r-lec').placeholder=u.kind==='t'?'예: 45~52쪽':'예: 3, 5, 8~10';
+  $('rec-t').textContent=`${s.name} ${u.name}`;$('rec-h').textContent=[full(date),u.course,r?.st==='abs'&&'결석'].filter(Boolean).join(' · ');$('r-lec').placeholder=u.kind==='t'?'예: 45~52쪽':'예: 3, 5, 8~10';
   const v=vals||{lec:r?range(r).replace(/강$/,''):'',mem:r?.mem||'',prob:r?.prob||'',memo:r?[ST[r.st]&&r.st!=='done'?ST[r.st]:'',memoOf(r)].filter(Boolean).join(' / '):''};
   $('r-lec').value=v.lec||'';$('r-memo').value=v.memo||'';for(const f of['mem','prob'])$(f+'-'+(v[f]||'n')).checked=true;
   const sh={mem:u.mem||v.mem,prob:u.prob||v.prob};for(const f in sh){const l=$(f+'-o').closest('fieldset');l.hidden=!sh[f];l.querySelector('legend').textContent=mn(u,f)}document.querySelector('.marks').hidden=!sh.mem&&!sh.prob;
-  $('rec-e').hidden=true;$('rec-del').hidden=!r;$('rec-ok').disabled=false;
+  $('rec-e').hidden=true;$('rec-del').hidden=!r;const sk=skips(stu,date).includes(sub);$('rec-out').hidden=!sk&&!onDay(s,u,date);$('rec-out').textContent=sk?'빼기 취소':'하루만 빼기';$('rec-miss').textContent=r?.st==='abs'?'결석 취소':'결석';$('rec-ok').disabled=false;
   if(!$('rec').open)$('rec').showModal();$('r-lec').focus();
 }
+// 하루만 빼기와 그 취소: 요일 설정은 두고 그 날짜에만 적어 둔다
+function oneDay(s,x,d,on){
+  const i=s.id,u=x.id,A=adds(i,d),K=skips(i,d),no=l=>l.filter(y=>y!==u),nA=on&&!due(s,x,d)?[...no(A),u]:no(A),nK=!on&&due(s,x,d)?[...no(K),u]:no(K),L=[];
+  for(const[f,o,n]of[[ADD,A,nA],[SKIP,K,nK]])if(o.join()!==n.join())L.push([f,n.length?{ids:n}:null,entry(logs,i,d,f)]);
+  const r=entry(logs,i,d,u);if(!on&&r)L.push([u,null,r]);
+  return{go:Promise.all(L.map(([f,n,o])=>keep(i,d,f,n,o))),undo:()=>Promise.all(L.map(([f,n,o])=>keep(i,d,f,o,n)))};
+}
+$('rec-out').onclick=async()=>{const[i,u,d]=ctx.k.split('|'),s=find(i),x=s?.subs.find(y=>y.id===u);if(!x||!canWrite||!logs)return;
+  const back=skips(i,d).includes(u),p=oneDay(s,x,d,back);$('rec').close();toast(`${s.name} ${kd(d)} ${x.name} ${back?'다시 넣었습니다':'하루만 뺐습니다'}`,p.undo);try{await p.go}catch(e){toast(why(e))}};
+// 이 과목만 결석. 적어 둔 진도는 was에 두었다가 취소하면 되살린다
+$('rec-miss').onclick=async()=>{const[i,u,d]=ctx.k.split('|'),s=find(i),x=s?.subs.find(y=>y.id===u);if(!x||!canWrite||!logs)return;
+  const r=entry(logs,i,d,u),z={lec:'',from:0,to:0,mem:'',prob:''},e={st:'',...z,k:x.kind==='t'?'t':'',...r,unit:'',memo:$('r-memo').value.trim(),at:Date.now()},on=r?.st==='abs',w=on?{...e,st:'',...r.was,was:null}:{...e,...z,st:'abs',was:Object.fromEntries(['st',...Object.keys(z)].map(f=>[f,e[f]]))},nx=blank(w)?null:w;
+  $('rec').close();toast(`${s.name} ${x.name} ${on?'결석을 취소했습니다':'결석으로 표시했습니다'}`,()=>keep(i,d,u,r?{was:null,...r}:null,nx));try{await keep(i,d,u,nx,r)}catch(er){toast(why(er))}};
 const recVals=()=>({lec:$('r-lec').value,mem:document.querySelector('[name=mem]:checked')?.value||'',prob:document.querySelector('[name=prob]:checked')?.value||'',memo:$('r-memo').value});
 const fail=(i,m)=>{$(i).textContent=m;$(i).hidden=false;$(i).scrollIntoView({block:'nearest'})};
-$('rec-f').onsubmit=async ev=>{ev.preventDefault();const v=recVals(),[stu,sub,date]=ctx.k.split('|'),r={st:'',k:find(stu)?.subs.find(x=>x.id===sub)?.kind==='t'?'t':'',lec:v.lec.trim(),from:0,to:0,mem:v.mem,prob:v.prob,unit:'',memo:v.memo.trim(),at:Date.now()};
+$('rec-f').onsubmit=async ev=>{ev.preventDefault();const v=recVals(),[stu,sub,date]=ctx.k.split('|'),r={st:ctx.old?.st==='abs'&&!v.lec.trim()&&!v.mem&&!v.prob?'abs':'',k:find(stu)?.subs.find(x=>x.id===sub)?.kind==='t'?'t':'',lec:v.lec.trim(),from:0,to:0,mem:v.mem,prob:v.prob,unit:'',memo:v.memo.trim(),at:Date.now()};
   if(blank(r))return fail('rec-e','하나 이상 적어 주세요.');
   $('rec-ok').disabled=true;
   try{await saveLog(stu,date,sub,r);$('rec').close();toast('저장했습니다')}catch(e){$('rec-ok').disabled=false;fail('rec-e',why(e))}};
@@ -589,11 +608,9 @@ $('off-del').onclick=async()=>{const{id,...v}=vac.find(x=>x.id===offId)||{};if(!
   try{await db.doc('breaks/'+id).delete();$('off').close();toast('방학을 삭제했습니다',()=>db.doc('breaks/'+id).set(v))}catch(er){fail('off-e',why(er))}};
 function openDay(k){
   const[i,d]=k.split('|'),s=find(i);if(!s)return;
-  const on=(s.subs||[]).filter(u=>!u.off),us=on,aw=entry(logs,i,d,ABS),plan=on.filter(u=>due(s,u,d)),no=skips(i,d);
-  $('pick-t').textContent=`${s.name} ${full(d)}`;$('pick-h').textContent=us.length?'과목을 누르면 진도와 메모를 함께 적을 수 있습니다.':'듣는 과목이 없습니다. 학생 메뉴에서 과목을 골라 주세요.';
-  $('pick-b').innerHTML=us.map(u=>`<button type="button" data-act="cell" data-k="${E(`${i}|${u.id}|${d}`)}">${E(cn(s,u))}</button>`).join('');
-  $('pick-o').hidden=plan.length<2;
-  $('pick-s').innerHTML=plan.map(u=>`<button type="button" id="o-${E(u.id)}" data-act="skip" data-u="${E(u.id)}" aria-pressed="${!no.includes(u.id)}" ${entry(logs,i,d,u.id)?'disabled':''}>${E(cn(s,u))}</button>`).join('');
+  const on=(s.subs||[]).filter(u=>!u.off),aw=entry(logs,i,d,ABS);
+  $('pick-t').textContent=`${s.name} ${full(d)}`;$('pick-h').textContent=on.length?'과목을 누르면 진도와 메모를 함께 적을 수 있습니다.':'듣는 과목이 없습니다. 학생 메뉴에서 과목을 골라 주세요.';
+  $('pick-b').innerHTML=on.map(u=>`<button type="button" class="${onDay(s,u,d)||entry(logs,i,d,u.id)?'':'out'}" data-act="cell" data-k="${E(`${i}|${u.id}|${d}`)}">${E(cn(s,u))}</button>`).join('');
   $('pick-abs').textContent=aw?'결석 취소':'결석으로 표시';$('pick-abs').dataset.k=i+'|'+d;if(!$('pick').open)$('pick').showModal();
 }
 const acts={
@@ -616,8 +633,6 @@ const acts={
   mark:async b=>{const[stu,sub,d,f]=b.dataset.k.split('|'),r=entry(logs,stu,d,sub),v={'':'o',o:'x',x:''}[r?.[f]||''],nx={st:'',lec:'',from:0,to:0,mem:'',prob:'',unit:'',memo:'',...r,[f]:v,at:Date.now()},out=blank(nx)?null:nx;
     try{await keep(stu,d,sub,out,r)}catch(e){toast(why(e))}},
   day:b=>openDay(b.dataset.k),
-  skip:async b=>{const[i,d]=$('pick-abs').dataset.k.split('|'),u=b.dataset.u,old=entry(logs,i,d,SKIP),ids=skips(i,d),nx=ids.includes(u)?ids.filter(x=>x!==u):[...ids,u],v=nx.length?{ids:nx}:null;
-    local(i,d,SKIP,v);openDay(i+'|'+d);$('o-'+u)?.focus();try{await saveLog(i,d,SKIP,v)}catch(e){local(i,d,SKIP,old);openDay(i+'|'+d);toast(why(e))}},
   abs:async b=>{const[i,d]=b.dataset.k.split('|'),aw=entry(logs,i,d,ABS),v=aw?null:{st:'abs',at:Date.now()};$('pick').close();local(i,d,ABS,v);
     try{await saveLog(i,d,ABS,v);toast(aw?'결석을 취소했습니다':'결석으로 표시했습니다')}catch(e){local(i,d,ABS,aw);toast(why(e))}},
   pdf:async b=>{const s=find(S.stu),A=byDay(s,all(logs,s.id)),sub=A.some(x=>x[1]===S.sub)?S.sub:'',R=sub?A.filter(x=>x[1]===sub):A,u=(s.subs||[]).find(x=>x.id===sub);if(!R.length)return;
